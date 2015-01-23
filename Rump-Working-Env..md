@@ -3,7 +3,7 @@ The current directory tree looks like this:
 * rump
   * rr
    - This is where the client-side of rump-kernels are. The programs located in this folder will be used to interact with rump_server.
-        - rr/src/ <- for rump-kernel platform
+    - rr/src/ <- for rump-kernel platform
   * br
    - Here is where the NetBSD source code is located. This is also where rump_server is also located which is used to host your rump-kernerinos!
     - br/src/ <- for BSD
