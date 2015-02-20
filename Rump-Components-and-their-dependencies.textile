@@ -1,3 +1,4 @@
+<pre><code>
 Component                   Dependencies
 
 Rump Devices
@@ -76,8 +77,4 @@ Rump virtual file system
 -lrumpvfs_aio                -lrumpvfs
 -lrumpvfs_fifofs             -lrumpvfs -lrumpnet -lrumpnet_local
 -lrumpvfs_layerfs            -lrumpvfs
-
-
-
-
-
+</code></pre>
