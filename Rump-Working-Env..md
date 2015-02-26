@@ -1,12 +1,14 @@
 The current directory tree looks like this:
 
 * rump
-  * rr
-     - This is where the client-side of rump-kernels are. The programs located in this folder will be used to interact with rump_server.
+  * rumprun-posix (rr)
+     - This is where the client-side of rump-kernels are. The programs located in this folder will be used to interact with rump_server (see below)
      - rr/src/ <- for rump-kernel platform
-  * br
-      - Here is where the NetBSD source code is located. This is also where rump_server is also located which is used to host your rump-kernerinos!
+  * buildrump (br)
+      - Here is where the NetBSD source code is located along with all the rump drivers. These rump drivers are what form the components which make up a rump kernel; all code modifications should be within buildrump. This is also where **rump_server** is located which is used to host your rump-kernerinos! rump_server loads up as many components as desired. However, some components have dependencies within other components. Use **rump_wmd** to check a component's dependencies. You can also use **rump_allserver** to load up all components, but this is not recommended.
       - br/src/ <- for BSD
+      - br/rumptools rumpmake <- for compiling
+      - br/rumptools rumpmake install <- installing into the rump component (after compilation)
 
 For basic bootstrapping please read [Getting Started](https://github.com/rumpkernel/wiki/wiki/Tutorial%3A-Getting-Started) and [Kernel Development](https://github.com/rumpkernel/wiki/wiki/Tutorial%3A-Kernel-development) provided by the rump-kernel wiki pages. For setting up your build environment, issue the following commands instructed in the Kernel Development:
 
@@ -27,3 +29,9 @@ $ ./buildnb.sh
 $ make
 $ cd ..
 ```
+
+* Current Issues
+    
+rumprun-posix contains its own buildrump, changes to the rump source can therefore be done by only installing rr. No extra br installation needed. Why might the tutorial have us download a second, separate build rump directory?
+    * rr = rumprun_posix
+    * br = buildrump 
