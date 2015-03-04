@@ -12,6 +12,7 @@ The last parameter is an URL where the server listens to for commands. We gave a
 
 Now, we will use rumprun-posix in terminal 2:
 <code>
+
 $ . rr/rumpremote.sh
 rumpremote (NULL)$ export RUMP_SERVER=unix://ctrl
 rumpremote (unix://ctrl)$ sysctl vfs.generic.fstypes
