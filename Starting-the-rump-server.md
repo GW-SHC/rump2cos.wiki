@@ -11,8 +11,8 @@ Note that the server stays in the foreground. This is because we gave the -s par
 The last parameter is an URL where the server listens to for commands. We gave a relative pathname to a unix socket. If you do a directory listing in the current directory while the server is running, you will see a file system socket ctrl.
 
 Now, we will use rumprun-posix in terminal 2:
-<code>
 
+<code>
 $ . rr/rumpremote.sh
 rumpremote (NULL)$ export RUMP_SERVER=unix://ctrl
 rumpremote (unix://ctrl)$ sysctl vfs.generic.fstypes
