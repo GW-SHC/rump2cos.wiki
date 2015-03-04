@@ -18,7 +18,7 @@ For basic bootstrapping please read [Getting Started](https://github.com/rumpker
 For development, run:
 
 ```
-$ git clone http://repo.rumpkernel.org/rumprun-posix rump
+$ git clone http://repo.rumpkernel.org/rumprun-posix rr
 $ cd rr
 $ ./buildnb.sh
 $ make
