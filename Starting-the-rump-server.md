@@ -3,7 +3,7 @@ To start a rump server which serves any component:
 
 In a terminal:
 <pre><code>
-$ br/rump/bin/rump_server &lcomponent> <all their dependencies> -s unix://ctrl
+$ br/rump/bin/rump_server "component" "all their dependencies" -s unix://ctrl
 </code></pre>
 
 Note that the server stays in the foreground. This is because we gave the -s parameter, which is generally useful for easy control. Press ctrl-c and re-run the command to get the idea.
