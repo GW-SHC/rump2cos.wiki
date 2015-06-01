@@ -49,7 +49,7 @@ To debug you need to both start qemu paused and connecting to an a port. GDB wil
 
 Terminal 1:
 From application directory
-$<rumprun dir>/app-tools/rumprun qemu -ip -D 1234 <app>
+`$<rumprun dir>/app-tools/rumprun qemu -ip -D 1234 <app>`
 
 Terminal 2:
 From application directory
