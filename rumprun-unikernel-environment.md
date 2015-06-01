@@ -16,7 +16,7 @@ sudo apt-get install QEMU
 
 ### Building the component libraries
 cd into rumprun directory.
-
+Assuming you have gcc compiling for x64 by default, you must specify the -m32 flag like below as 32bit is the only supported hw for now. If a different target other than the host hardware is desired, you must specify CC=cross-compiler. See https://github.com/rumpkernel/wiki/wiki/Repo:-rumprun for info.
 ```
 ./build-rr.sh platform -- -F ACFLAGS=-m32
 ```
@@ -60,4 +60,4 @@ $file <app>
 $y
 Set desired break points...
 $c
-'''
+```
