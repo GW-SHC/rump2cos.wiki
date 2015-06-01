@@ -47,6 +47,8 @@ rumprun hw -i prog
 ### Debugging
 To debug you need to both start qemu paused and connecting to an a port. GDB will then connect to this port, find the right debug symbols and start the app through the continue command.
 
+Make sure when you first compile the app using rumprun-bmk-cc you set the -g flag.
+
 Terminal 1:
 From application directory
 `$<rumprun dir>/app-tools/rumprun qemu -ip -D 1234 <app>`
