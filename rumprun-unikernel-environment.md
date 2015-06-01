@@ -5,13 +5,40 @@ The rumprun repository provides the rumprun unikernel for various platforms. Rum
 
 Platforms currently support by rumprun are hw/x86 and Xen/x86+x64, with more being worked on. Platform support is modular with the maximal amount of code shared between platforms, and generally speaking only bootstrap code and glue to I/O devices and the clock are required for supporting a new platform.
 
-# Building the component libraries 
-Because we need 32bit, we must specify so, hence the ACLFLAGS=-m32. 
+First step is to copy the repo
+```
+git clone https://github.com/rumpkernel/rumprun.git
+```
+and install QEMU
+```
+sudo apt-get install QEMU
+```
+
+### Building the component libraries
+cd into rumprun directory.
 
 ```
-./build-rr.sh hw -- -F ACLFLAGS=-m32
+./build-rr.sh platform -- -F ACFLAGS=-m32
 ```
 
-# Building application binaries
+### Compile application
+To compile a program consisting of a single C module for the hw platform:
+```
+rumprun-bmk-cc -o test test.c
+```
+### baking
+baking is done using the rumpbake tool. (found in app-tools)
+It takes the binary produced by the compiler and produces a runnable image. The parameters are the output image and target name. 
 
-todo
+```
+rumpbake hw_generic test.bin test
+```
+use rumpbake list to see the available targets. 
+Or, to use your own target, you can edit the rumpbake.conf to add a new configuration with specific rump libraries.
+
+### Running
+The rumprun tool helps hide the details of running a unikernel from platform to platform, to provide a uniform experience. 
+
+```
+rumprun hw -i prog
+```
