@@ -53,9 +53,11 @@ $<rumprun dir>/app-tools/rumprun qemu -ip -D 1234 <app>
 
 Terminal 2:
 From application directory
+```
 $gdb
 $target remote:1234
 $file <app>
 $y
 Set desired break points...
 $c
+'''
