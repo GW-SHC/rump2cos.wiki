@@ -20,6 +20,7 @@ cd into rumprun directory.
 ```
 ./build-rr.sh platform -- -F ACFLAGS=-m32
 ```
+**NOTE: This is how you recompile and build the components after making a kernel src change**
 
 ### Compile application
 To compile a program consisting of a single C module for the hw platform:
@@ -42,3 +43,19 @@ The rumprun tool helps hide the details of running a unikernel from platform to 
 ```
 rumprun hw -i prog
 ```
+
+### Debugging
+To debug you need to both start qemu paused and connecting to an a port. GDB will then connect to this port, find the right debug symbols and start the app through the continue command.
+
+Terminal 1:
+From application directory
+$<rumprun dir>/app-tools/rumprun qemu -ip -D 1234 <app>
+
+Terminal 2:
+From application directory
+$gdb
+$target remote:1234
+$file <app>
+$y
+Set desired break points...
+$c
