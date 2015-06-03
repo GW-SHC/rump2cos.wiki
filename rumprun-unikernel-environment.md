@@ -28,7 +28,7 @@ To compile a program consisting of a single C module for the hw platform:
 rumprun-bmk-cc -o test test.c -c
 ```
 If writing an app that makes direct system-calls to the RK, then one must disable the rump_fermented check within the rumpbake shell code. This located on line 102. 
-The end of rump-bmk-cc compiles in a symbol called rump-fermented, which is what rumpbake checks for. Because we end the compiler before all files are linked in due to the -c glad, rump-fermented is never changed- hence the necessary work around. 
+The end of rump-bmk-cc compiles in a symbol called rump-fermented, which is what rumpbake checks for. Because we end the compiler before all files are linked in due to the -c flag, rump-fermented is never changed- hence the necessary work around. 
 ### baking
 baking is done using the rumpbake tool. (found in app-tools)
 It takes the binary produced by the compiler and produces a runnable image. The parameters are the output image and target name. 
