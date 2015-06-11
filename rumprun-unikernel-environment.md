@@ -59,7 +59,7 @@ Terminal 2:
 From application directory
 ```
 $gdb
-$target remote:1234
+$target remote:1233
 $file <app>
 $y
 Set desired break points...
