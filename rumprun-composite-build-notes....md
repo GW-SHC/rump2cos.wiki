@@ -9,4 +9,6 @@ config.mk
 
 Copy most of the structuring of the hw makefile, be sure to add cos platform to the list of supported platforms.
 
-Need to add in a rumprun/libbmk_rumpuser/cos directory
+All core libraries (those within rumprun/lib) need to be a cos sub directory.
+
+The rumprun/platform/cos directory needs to have the correct sub-directories already in place before calling make. See rumpkernel rumprun repo for the default directories.
