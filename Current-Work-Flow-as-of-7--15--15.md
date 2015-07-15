@@ -8,7 +8,7 @@
 
 3. Compile composite: make clean; make; make cp. *make clean will leave the cos.bin in place*
 
-4. Run the buildcosrump script to link the cos.bin and unikernel.o into rumpcos.o and automatically copy it to the Transfer directory
+4. Run the buildcosrump script within unikernboot direcotory to link the cos.bin and unikernel.o into rumpcos.o and automatically copy it to the Transfer directory
 
 5. Within the Transfer directory $cp rumpcos.o llboot.o
 
