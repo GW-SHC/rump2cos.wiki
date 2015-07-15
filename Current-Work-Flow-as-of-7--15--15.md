@@ -1,5 +1,7 @@
 1. Run make within the cos application within rump2cos/apps/cos
+
 1a. This cos.bin is the rump kernel that will be compiled in with Composite
+
 1b. If you change the rumpkernel you must delete the cos.bin, cos.o, cos.out and re make/copy it
 
 2. Copy cos.bin to rump2cos/Composite/src/components/implementation/no_interface/unikernboot/
